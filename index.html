@@ -1,0 +1,80 @@
+<!DOCTYPE html><html>
+<head>
+  <meta charset="UTF-8">
+  <title>RewardRush</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .earn { background: #22c55e; color: white; }
+    .withdraw { background: #3b82f6; color: white; }
+  </style></head><body><h1>🚀 RewardRush</h1><div class="card">
+  <h2 id="points">Points: 0</h2>
+  <button class="earn" onclick="earn()">Earn +10</button>
+  <button onclick="daily()">🎁 Daily Bonus</button>
+</div><div class="card">
+  <button class="withdraw" onclick="withdraw()">Withdraw</button>
+</div><script>
+let tg = window.Telegram.WebApp;
+tg.expand();
+
+let points = localStorage.getItem("points") || 0;
+
+function earn(){
+  points = parseInt(points) + 10;
+  save();
+}
+
+function daily(){
+  let last = localStorage.getItem("last");
+  let now = new Date().getTime();
+
+  if(last && now - last < 86400000){
+    alert("Come back tomorrow!");
+  } else {
+    points = parseInt(points) + 50;
+    localStorage.setItem("last", now);
+    save();
+    alert("You got 50 points!");
+  }
+}
+
+function withdraw(){
+  if(points < 100){
+    alert("Minimum withdrawal is 100 points");
+  } else {
+    alert("Withdrawal successful!");
+    points = 0;
+    save();
+  }
+}
+
+function save(){
+  localStorage.setItem("points", points);
+  document.getElementById("points").innerText = "Points: " + points;
+}
+
+save();
+</script></body>
+</html>
